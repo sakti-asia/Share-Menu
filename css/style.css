@@ -1,0 +1,177 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#0f172a;
+    font-family:sans-serif;
+}
+
+/* Main menu */
+.menu{
+    position:relative;
+    width:320px;
+    height:320px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    --radius: 120px;
+}
+
+/* Toggle */
+.toggle{
+    position:absolute;
+    width:75px;
+    height:75px;
+    background:#ffffff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:24px;
+    cursor:pointer;
+    z-index:10;
+    transition:transform .5s cubic-bezier(.22,1,.36,1);
+    will-change:transform;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.menu.active .toggle{
+    transform:rotate(360deg) scale(1.05);
+}
+
+/* UL */
+.menu ul{
+    list-style:none;
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+/* Items */
+.menu ul li{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    opacity:0;
+    cursor: pointer;
+    transform-origin: 0 0;
+    transition:
+        transform .6s cubic-bezier(.22,1,.36,1),
+        opacity .4s ease;
+    transition-delay:calc(0.05s * var(--i));
+}
+
+/* Simetris sempurna */
+.menu.active ul li{
+    opacity:1;
+    transform:
+        rotate(calc(360deg / 8 * var(--i)))
+        translate(var(--radius))
+        rotate(calc(-360deg / 8 * var(--i)));
+}
+
+/* Icon */
+.menu ul li i{
+    position:absolute;
+    top:0;
+    left:0;
+    transform:translate(-50%,-50%);
+    width:60px;
+    height:60px;
+    background:#ffffff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:20px;
+    color:var(--color);
+    transition: 
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+}
+
+/* Hover tanpa geser */
+.menu ul li i:hover{
+    background:var(--color);
+    color:#fff;
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.25),
+        0 0 15px var(--color),
+        0 0 30px var(--color);
+}
+
+/* Instagram gradient khusus - State Normal (BG Putih, Icon Gradient) */
+.menu ul li:nth-child(5) i{
+    background:#ffffff;
+    position:relative;
+}
+
+.menu ul li:nth-child(5) i::before{
+    content:'\f16d';
+    font-family:'Font Awesome 6 Brands';
+    font-weight:400;
+    position:absolute;
+    background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+}
+
+/* Instagram hover - State Hover (BG Gradient, Icon Putih) */
+.menu ul li:nth-child(5) i:hover{
+    background:radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    color:#fff;
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.25),
+        0 0 15px #e1306c,
+        0 0 30px #e1306c;
+}
+
+.menu ul li:nth-child(5) i:hover::before{
+    -webkit-text-fill-color:#fff;
+    color:#fff;
+}
+
+/* TikTok gradient khusus - State Normal (BG Putih, Icon Gradient) */
+.menu ul li:nth-child(3) i{
+    background:#ffffff;
+    position:relative;
+}
+
+.menu ul li:nth-child(3) i::before{
+    content:'\e07b';
+    font-family:'Font Awesome 6 Brands';
+    font-weight:400;
+    position:absolute;
+    background:linear-gradient(135deg, #00f2ea 0%, #ff0050 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+}
+
+/* TikTok hover - State Hover (BG Gradient, Icon Putih) */
+.menu ul li:nth-child(3) i:hover{
+    background:linear-gradient(135deg, #00f2ea 0%, #ff0050 100%);
+    color:#fff;
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.25),
+        0 0 15px #00f2ea,
+        0 0 30px #ff0050;
+}
+
+.menu ul li:nth-child(3) i:hover::before{
+    -webkit-text-fill-color:#fff;
+    color:#fff;
+}
